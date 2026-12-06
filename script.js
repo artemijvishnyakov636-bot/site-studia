@@ -1,4 +1,4 @@
-et currentSlide = 0;
+let currentSlide = 0;
 const slides = document.querySelectorAll('.slide');
 
 function showSlide(index) {
@@ -22,3 +22,6 @@ function previousSlide() {
 
 // Показать первый слайд
 showSlide(currentSlide);
+
+// Автоматическая смена слайдов каждые 5 секунд
+setInterval(nextSlide, 5000);
