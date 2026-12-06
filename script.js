@@ -1,4 +1,4 @@
-let currentSlide = 0;
+et currentSlide = 0;
 const slides = document.querySelectorAll('.slide');
 
 function showSlide(index) {
