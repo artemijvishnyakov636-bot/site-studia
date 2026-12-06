@@ -2,421 +2,74 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LUMIÈRE | Салон Красоты</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --gold: #c5a059;
-            --dark: #1a1a1a;
-            --light: #ffffff;
-            --bg: #fdfcfb;
-            --glass: rgba(255, 255, 255, 0.85);
-        }
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Студия Красоты</title>
+</head>
+<body>
+    <header>
+        <h1>Добро пожаловать в студию красоты</h1>
+        <p>Мы предлагаем широкий спектр услуг для вашего комфорта и уверенности. Позвольте нам подчеркнуть вашу индивидуальность и красоту.</p>
+    </header>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--dark);
-            font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* Фон */
-        .bg-decor {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at top right, #f3e5d8, transparent),
-                        radial-gradient(circle at bottom left, #e8e0d5, transparent);
-            z-index: -1;
-        }
-
-        /* Header */
-        header {
-            padding: 50px 20px 30px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-        }
-
-        header p {
-            font-size: 0.7rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-top: 10px;
-        }
-
-        .container {
-            padding: 0 20px 120px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        /* Текст приветствия */
-        .welcome-section {
-            text-align: center;
-            margin-bottom: 40px;
-            animation: fadeIn 0.8s ease;
-        }
-
-        .welcome-section h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-
-        .welcome-section p {
-            font-size: 0.9rem;
-            color: #666;
-            line-height: 1.6;
-            font-weight: 300;
-        }
-
-        /* Кнопки категорий (Главный экран) */
-        .category-grid {
-            display: grid;
-            gap: 15px;
-        }
-
-        .category-card {
-            background: var(--light);
-            padding: 30px 20px;
-            border-radius: 20px;
-            text-align: center;
-            text-decoration: none;
-            color: var(--dark);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            border: 1px solid rgba(197, 160, 89, 0.2);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .category-card:active {
-            transform: scale(0.95);
-            background: var(--gold);
-            color: white;
-        }
-
-        .category-card span {
-            display: block;
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-        }
-
-        .category-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            letter-spacing: 1px;
-        }
-        / Список услуг (Внутренние страницы) / .service-item { background: var(--light); border-radius: 20px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.04); animation: slideUp 0.5s ease; }
-    .service-img {
-        width: 100%;
-        height: 160px;
-        object-fit: cover;
-    }
-
-    .service-info {
-        padding: 20px;
-    }
-
-    .service-info h3 {
-        font-size: 1.2rem;
-        margin-bottom: 8px;
-    }
-
-    .service-info p {
-        font-size: 0.85rem;
-        color: #777;
-        margin-bottom: 15px;
-        font-weight: 300;
-    }
-
-    .service-price {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.1rem;
-        color: var(--gold);
-        font-weight: bold;
-    }
-
-    /* Кнопка Назад */
-    .btn-back {
-        display: inline-block;
-        margin-bottom: 20px;
-        color: var(--gold);
-        text-decoration: none;
-        font-size: 0.8rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        cursor: pointer;
-    }
-
-    /* Навигация (Нижняя) */
-    nav.bottom-nav {
-        position: fixed;
-        bottom: 25px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-        max-width: 400px;
-        background: var(--glass);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        display: flex;
-        justify-content: space-around;
-        padding: 15px 10px;
-        border-radius: 35px;
-        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-        border: 1px solid rgba(255,255,255,0.4);
-        z-index: 1000;
-    }
-
-    .nav-item {
-        text-align: center;
-        text-decoration: none;
-        color: #aaa;
-        font-size: 0.65rem;
-        font-weight: 600;
-        letter-spacing: 1px;
-        transition: 0.3s;
-    }
-
-    .nav-item.active {
-        color: var(--gold);
-    }
-
-    .nav-icon {
-        display: block;
-        font-size: 1.4rem;
-        margin-bottom: 3px;
-    }
-
-    /* Управление страницами */
-    .page {
-        display: none;
-    }
-
-    .page.active {
-        display: block;
-    }
-
-    /* Анимации */
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-
-    @keyframes slideUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    .btn-book-now {
-        display: block;
-        width: 100%;
-        background: var(--dark);
-        color: white;
-        text-align: center;
-        padding: 18px;
-        border-radius: 50px;
-        text-decoration: none;
-        margin-top: 30px;
-        font-weight: 600;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
-
-</style>
-<div class="bg-decor"></div>
-
-<header>
-    <h1 id="main-title">LUMIÈRE</h1>
-    <p id="sub-title">Премиальный уход за собой</p>
-</header>
-
-<div class="container">
-
-    <!-- ГЛАВНАЯ СТРАНИЦА -->
-    <div id="home" class="page active">
-        <div class="welcome-section">
-            <h2>Добро пожаловать</h2>
-            <p>Окунитесь в атмосферу роскоши и профессионального ухода. Выберите направление, которое интересует вас сегодня.</p>
-        </div>
-
-        <div class="category-grid">
-            <div class="category-card" onclick="openCategory('hair')">
-                <span>✂️</span>
-                Парикмахерский зал
-  💅
-Маникюр и Педикюр
-  ✨
-Косметология
-    <!-- СТРАНИЦА: ПАРИКМАХЕРСКАЯ -->
-    <div id="hair" class="page">
-        <div class="btn-back" onclick="goHome()">← Назад</div>
-        <div class="welcome-section">
-            <h2>Стиль и Форма</h2>
-            <p>Трансформация вашего образа в руках экспертов.</p>
-        </div>
-
-        <div class="service-item">
-            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=80" class="service-img">
-            <div class="service-info">
-                <h3>Авторская стрижка</h3>
-                <p>Подбор формы с учетом анатомии лица и структуры волос.</p>
-                <div class="service-price">4 500 ₽</div>
+    <main>
+        <div class="slider">
+            <div class="slide active" id="haircut">
+                <img src="https://via.placeholder.com/600x400?text=Парикмахерские+услуги" alt="Парикмахерские услуги">
+                <div class="description">
+                    <h2>Парикмахерские Услуги</h2>
+                    <p>Мы предлагаем самые современные стрижки, укладки и окрашивание.</p>
+                    <button onclick="location.href='#haircut-details'">Узнать больше</button>
+                </div>
+            </div>
+            <div class="slide" id="manicure">
+                <img src="https://via.placeholder.com/600x400?text=Маникюр" alt="Маникюр">
+                <div class="description">
+                    <h2>Маникюр и Педикюр</h2>
+                    <p>Наши мастера создадут идеальные ногти для любого случая.</p>
+                    <button onclick="location.href='#manicure-details'">Узнать больше</button>
+                </div>
+            </div>
+            <div class="slide" id="cosmetology">
+                <img src="https://via.placeholder.com/600x400?text=Косметология" alt="Косметология">
+                <div class="description">
+                    <h2>Косметология</h2>
+                    <p>Наши высококвалифицированные косметологи помогут вам выглядеть безупречно.</p>
+                    <button onclick="location.href='#cosmetology-details'">Узнать больше</button>
+                </div>
+            </div>
+            <div class="buttons">
+                <button onclick="previousSlide()">Назад</button>
+                <button onclick="nextSlide()">Вперед</button>
             </div>
         </div>
 
-        <div class="service-item">
-            <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=500&q=80" class="service-img">
-            <div class="service-info">
-                <h3>Комплексное окрашивание</h3>
-                <p>Использование премиальных красителей для глубокого блеска.</p>
-                <div class="service-price">от 9 000 ₽</div>
-            </div>
-        </div>
-        <a href="#" class="btn-book-now" onclick="alert('Запись принята!')">ЗАПИСАТЬСЯ</a>
-    </div>
+        <section id="haircut-details" class="details">
+            <h2>Парикмахерские Услуги</h2>
+            <p>Мы предлагаем стрижки, укладки и окрашивание, используя только качественные продукты.</p>
+            <img src="https://via.placeholder.com/600x400?text=Парикмахерская" alt="Парикмахерская">
+        </section>
 
-    <!-- СТРАНИЦА: НОГТИ -->
-    <div id="nails" class="page">
-        <div class="btn-back" onclick="goHome()">← Назад</div>
-        <div class="welcome-section">
-            <h2>Эстетика рук</h2>
-            <p>Безупречный маникюр для вашего уверенного образа.</p>
-        </div>
+        <section id="manicure-details" class="details">
+            <h2>Маникюр и Педикюр</h2>
+            <p>Мы предоставляем услуги маникюра и педикюра с использованием профессиональных материалов.</p>
+            <img src="https://via.placeholder.com/600x400?text=Маникюр" alt="Маникюр">
+        </section>
 
-        <div class="service-item">
-            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=500&q=80" class="service-img">
-            <div class="service-info">
-                <h3>Premium Manicure</h3>
-                <p>Укрепление ногтевой пластины и идеальный дизайн.</p>
-                <div class="service-price">2 800 ₽</div>
-            </div>
-        </div>
+        <section id="cosmetology-details" class="details">
+            <h2>Косметология</h2>
+            <p>Наши услуги включают уход за кожей лица, процедуры по rejuvenation и многое другое.</p>
+            <img src="https://via.placeholder.com/600x400?text=Косметология" alt="Косметология">
+        </section>
+    </main>
 
-        <div class="service-item">
-            <img src="https://images.unsplash.com/photo-1519014816548-8f38d0d1d11e?auto=format&fit=crop&w=500&q=80" class="service-img">
-            <div class="service-info">
-                <h3>Spa Педикюр</h3>
-                <p>Глубокое увлажнение и расслабляющий массаж стоп.</p>
-                <div class="service-price">3 500 ₽</div>
-            </div>
-        </div>
-        <a href="#" class="btn-book-now" onclick="alert('Запись принята!')">ЗАПИСАТЬСЯ</a>
-    </div>
+    <footer>
+        <h2>Контакты</h2>
+        <p>Адрес: Ул. Примерная, 12, Город</p>
+        <p>Эл. почта: info@example.com</p>
+        <p>Владелец: Иван Иванов</p>
+    </footer>
 
-    <!-- СТРАНИЦА: КОСМЕТОЛОГИЯ -->
-    <div id="beauty" class="page">
-        <div class="btn-back" onclick="goHome()">← Назад</div>
-        <div class="welcome-section">
-            <h2>Здоровье кожи</h2>
-            <p>Инновационные методики для вашей молодости.</p>
-        </div>
-
-        <div class="service-item">
-            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80" class="service-img">
-            <div class="service-info">
-                <h3>Сияние лица</h3>
-                <p>Глубокая чистка и витаминный коктейль для кожи.</p>
-                <div class="service-price">6 000 ₽</div>
-            </div>
-        </div>
-        Лифтинг-массаж
-Ручная техника для мгновенного подтяжки овала лица.
-5 000 ₽   ЗАПИСАТЬСЯ 
-</div>
-
-<!-- НИЖНЯЯ НАВИГАЦИЯ -->
-<nav class="bottom-nav">
-    <a href="javascript:void(0)" class="nav-item active" id="nav-home" onclick="goHome()">
-        <span class="nav-icon">🏠</span>ГЛАВНАЯ
-    </a>
-    <a href="javascript:void(0)" class="nav-item" id="nav-hair" onclick="openCategory('hair')">
-        <span class="nav-icon">✂️</span>ВОЛОСЫ
-    </a>
-    <a href="javascript:void(0)" class="nav-item" id="nav-nails" onclick="openCategory('nails')">
-        <span class="nav-icon">💅</span>НОГТИ
-    </a>
-    <a href="javascript:void(0)" class="nav-item" id="nav-beauty" onclick="openCategory('beauty')">
-        <span class="nav-icon">✨</span>ЛИЦО
-    </a>
-</nav>
-
-<script>
-    function openCategory(categoryId) {
-        // Скрываем все страницы
-        document.querySelectorAll('.page').forEach(page => {
-            page.classList.remove('active');
-        });
-
-        // Показываем нужную
-        const targetPage = document.getElementById(categoryId);
-        targetPage.classList.add('active');
-
-        // Обновляем навигацию
-        updateNav(categoryId);
-
-        // Обновляем заголовки
-        updateHeaders(categoryId);
-
-        // Скроллим вверх
-        window.scrollTo(0, 0);
-    }
-
-    function goHome() {
-        document.querySelectorAll('.page').forEach(page => {
-            page.classList.remove('active');
-        });
-        document.getElementById('home').classList.add('active');
-
-        updateNav('home');
-        updateHeaders('home');
-        window.scrollTo(0, 0);
-    }
-
-    function updateNav(activeId) {
-        document.querySelectorAll('.nav-item').forEach(item => {
-            item.classList.remove('active');
-        });
-
-        const navElement = document.getElementById('nav-' + activeId);
-        if (navElement) {
-            navElement.classList.add('active');
-        }
-    }
-
-    function updateHeaders(id) {
-        const mainTitle = document.getElementById('main-title');
-        const subTitle = document.getElementById('sub-title');
-
-        if (id === 'home') {
-            mainTitle.innerText = 'LUMIÈRE';
-            subTitle.innerText = 'Премиальный уход за собой';
-        } else if (id === 'hair') {
-            mainTitle.innerText = 'LUMIÈRE';
-            subTitle.innerText = 'Студия Волос';
-        } else if (id === 'nails') {
-            mainTitle.innerText = 'LUMIÈRE';
-            subTitle.innerText = 'Nail Artistry';
-        } else if (id === 'beauty') {
-            mainTitle.innerText = 'LUMIÈRE';
-            subTitle.innerText = 'Skin Clinic';
-        }
-    }
-</script>
+    <script src="script.js"></script>
+</body>
+</html>
