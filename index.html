@@ -3,225 +3,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beauty Studio App</title>
+    <title>LUMIÈRE | Premium Beauty Concept</title>
+    <!-- Подключаем премиальные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        /* Общие стили (Сброс и шрифты) */
+        :root {
+            --gold: #c5a059;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --bg: #fdfcfb;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: #f8f5f2;
-            color: #333;
-            padding-bottom: 70px; /* Отступ для нижней навигации */
+            background-color: var(--bg);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* Шапка */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Анимированный фон */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, #f3e5d8, transparent),
+                        radial-gradient(circle at bottom left, #e8e0d5, transparent);
+            z-index: -1;
+        }
+
+        /* Header */
         header {
-            background-color: #fff;
-            padding: 20px;
+            padding: 40px 20px 20px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background: transparent;
         }
 
         header h1 {
-            font-size: 1.5rem;
-            color: #d4a373; /* Золотисто-песочный цвет */
-        }
-
-        /* Контейнер для контента */
-        .container {
-            padding: 15px;
-        }
-
-        .section-title {
-            margin: 20px 0 10px;
-            font-size: 1.2rem;
-            border-left: 4px solid #d4a373;
-            padding-left: 10px;
-        }
-
-        /* Карточки услуг */
-        .service-card {
-            background: #fff;
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-
-        .service-info h3 {
-            font-size: 1rem;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--dark);
             margin-bottom: 5px;
         }
 
-        .service-info p {
-            font-size: 0.85rem;
-            color: #777;
-        }
-
-        .price {
-            font-weight: bold;
-            color: #d4a373;
-            font-size: 1.1rem;
-        }
-
-        /* Кнопка записи */
-        .btn-book {
-            display: block;
-            width: 100%;
-            background-color: #d4a373;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            border-radius: 10px;
-            text-decoration: none;
-            margin-top: 20px;
-            font-weight: bold;
-        }
-
-        /* Нижняя навигация (как в приложении) */
-        nav.bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            background: #fff;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
-        }
-
-        .nav-item {
-            text-align: center;
+        header p {
             font-size: 0.7rem;
-            color: #888;
-            text-decoration: none;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
         }
 
-        .nav-item.active {
-            color: #d4a373;
+        .container {
+            padding: 0 20px 100px;
+            max-width: 500px;
+            margin: 0 auto;
         }
 
-        .nav-icon {
-            font-size: 1.4rem;
-            display: block;
-        }
-
-        /* Скрытие секций для имитации переключения страниц */
+        /* Секции */
         .page {
             display: none;
+            animation: fadeIn 0.6s ease-out;
         }
 
         .page.active {
             display: block;
         }
-    </style>
-</head>
-<body>
 
-    <header>
-        <h1 id="app-title">Beauty Studio</h1>
-    </header>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    <div class="container">
-  <div id="hair" class="page active">
-        <h2 class="section-title">Парикмахерские услуги</h2>
+        .intro-text {
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        /* Карточки услуг (Luxury Style) */
+        .service-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease; }
+    .service-card:active {
+        transform: scale(0.97);
+    }
+
+    .card-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .card-content h3 {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+    }
+
+    .card-content p {
+        font-size: 0.85rem;
+        color: #777;
+        margin-bottom: 15px;
+        font-weight: 300;
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 15px;
+    }
+
+    .price {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        color: var(--gold);
+        font-weight: bold;
+    }
+
+    /* Кнопка записи */
+    .btn-book {
+        display: block;
+        background: var(--dark);
+        color: var(--light);
+        text-align: center;
+        padding: 18px;
+        border-radius: 50px;
+        text-decoration: none;
+        margin-top: 30px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+    }
+
+    .btn-book:active {
+        transform: scale(0.95);
+        background: var(--gold);
+    }
+
+    /* Навигация (Glassmorphism) */
+    nav.bottom-nav {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 400px;
+        background: var(--glass);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        display: flex;
+        justify-content: space-around;
+        padding: 15px 10px;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border: 1px solid rgba(255,255,255,0.3);
+        z-index: 1000;
+    }
+
+    .nav-item {
+        text-align: center;
+        text-decoration: none;
+        color: #999;
+        font-size: 0.7rem;
+        transition: color 0.3s ease;
+    }
+
+    .nav-item.active {
+        color: var(--gold);
+    }
+
+    .nav-icon {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 2px;
+    }
+</style>
+<div class="bg-gradient"></div>
+
+<header>
+    <h1 id="app-title">LUMIÈRE</h1>
+    <p id="app-subtitle">Est. 2024 | Paris</p>
+</header>
+
+<div class="container">
+
+    <!-- Секция: Парикмахерская -->
+    <div id="hair" class="page active">
+        <p class="intro-text">Искусство формы и цвета, подчеркивающее вашу уникальность.</p>
+
         <div class="service-card">
-            <div class="service-info">
-                <h3>Стрижка женская</h3>
-                <p>Уход + подбор формы</p>
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=500&q=80" class="card-img" alt="Hair">
+            <div class="card-content">
+                <h3>Signature Cut</h3>
+                <p>Авторская стрижка от наших ведущих стилистов с учетом особенностей вашего типа лица.</p>
+                <div class="card-footer">
+                    <span class="price">от 5 000₽</span>
+                </div>
             </div>
-            <div class="price">1500₽</div>
         </div>
-        <div class="service-card">
-            <div class="service-info">
-                <h3>Окрашивание</h3>
-                <p>Сложные техники</p>
-            </div>
-            <div class="price">4000₽</div>
-        </div>
-    </div>
 
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=500&q=80" class="card-img" alt="Color">
+            <div class="card-content">
+                <h3>Balayage Luxe</h3>
+                Мягкое, естественное окрашивание, создающее эффект выгоревших на солнце волос.
+ от 12 000₽    
     <!-- Секция: Маникюр/Педикюр -->
     <div id="nails" class="page">
-        <h2 class="section-title">Маникюр и Педикюр</h2>
+        <p class="intro-text">Безупречность в каждой детали ваших рук и ног.</p>
+
         <div class="service-card">
-            <div class="service-info">
-                <h3>Маникюр с покрытием</h3>
-                <p>Гель-лак, дизайн</p>
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=500&q=80" class="card-img" alt="Manicure">
+            <div class="card-content">
+                <h3>Royal Manicure</h3>
+                <p>Глубокое увлажнение, идеальная форма и премиальное покрытие гель-лаком.</p>
+                <div class="card-footer">
+                    <span class="price">3 500₽</span>
+                </div>
             </div>
-            <div class="price">1200₽</div>
         </div>
+
         <div class="service-card">
-            <div class="service-info">
-                <h3>Педикюр</h3>
-                <p>Полный комплекс</p>
+            <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=500&q=80" class="card-img" alt="Pedicure">
+            <div class="card-content">
+                <h3>Spa Pedicure</h3>
+                <p>Расслабляющий уход, который вернет легкость вашим шагам.</p>
+                <div class="card-footer">
+                    <span class="price">4 500₽</span>
+                </div>
             </div>
-            <div class="price">1800₽</div>
         </div>
     </div>
 
     <!-- Секция: Косметология -->
     <div id="beauty" class="page">
-        <h2 class="section-title">Косметология</h2>
+        <p class="intro-text">Научный подход к вашей естественной красоте.</p>
+
         <div class="service-card">
-            <div class="service-info">
-                <h3>Чистка лица</h3>
-                <p>Комбинированная</p>
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80" class="card-img" alt="Skin">
+            <div class="card-content">
+                <h3>Facial Glow</h3>
+                <p>Инновационная процедура глубокого очищения и сияния кожи.</p>
+                <div class="card-footer">
+                    <span class="price">8 000₽</span>
+                </div>
             </div>
-            <div class="price">2500₽</div>
         </div>
+
         <div class="service-card">
-            <div class="service-info">
-                <h3>Массаж лица</h3>
-                <p>Лифтинг эффект</p>
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=500&q=80" class="card-img" alt="Massage">
+            <div class="card-content">
+                <h3>Lifting Massage</h3>
+                <p>Мануальная терапия для мгновенного подтяжки контуров лица.</p>
+                <div class="card-footer">
+                    <span class="price">6 500₽</span>
+                </div>
             </div>
-            <div class="price">3000₽</div>
         </div>
     </div>
 
-    <a href="#" class="btn-book" onclick="alert('Переход к записи...')">Записаться онлайн</a>
+    <a href="#" class="btn-book" onclick="alert('Перенаправление в систему бронирования...')">ЗАБРОНИРОВАТЬ ВИЗИТ</a>
 </div>
 
-<!-- Нижнее меню -->
+<!-- Навигация -->
 <nav class="bottom-nav">
     <a href="#" class="nav-item active" onclick="showPage('hair', this)">
-        <span class="nav-icon">✂️</span>Волосы
+        <span class="nav-icon">✧</span>HAIR
     </a>
     <a href="#" class="nav-item" onclick="showPage('nails', this)">
-        <span class="nav-icon">💅</span>Ногти
+        <span class="nav-icon">✦</span>NAILS
     </a>
     <a href="#" class="nav-item" onclick="showPage('beauty', this)">
-        <span class="nav-icon">✨</span>Лицо
+        <span class="nav-icon">❂</span>SKIN
     </a>
 </nav>
 
 <script>
-    // Функция для переключения между страницами (имитация приложения)
     function showPage(pageId, element) {
-        // Скрываем все страницы
-        const pages = document.querySelectorAll('.page');
-        pages.forEach(page => page.classList.remove('active'));
-
-        // Показываем нужную страницу
+        // Скрытие страниц
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         document.getElementById(pageId).classList.add('active');
 
-        // Меняем активный цвет в меню
-        const navItems = document.querySelectorAll('.nav-item');
-        navItems.forEach(item => item.classList.remove('active'));
+        // Навигация
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
         element.classList.add('active');
 
-        // Меняем заголовок
-        const title = document.getElementById('app-title');
-        if(pageId === 'hair') title.innerText = 'Парикмахерская';
-        if(pageId === 'nails') title.innerText = 'Nails Studio';
-        if(pageId === 'beauty') title.innerText = 'Cosmetology';
+        // Заголовки
+        const title = document.getElementById('app-title'); const subtitle = document.getElementById('app-subtitle');
+        if(pageId === 'hair') {
+            title.innerText = 'LUMIÈRE';
+            subtitle.innerText = 'HAIR STUDIO';
+        } else if(pageId === 'nails') {
+            title.innerText = 'LUMIÈRE';
+            subtitle.innerText = 'NAIL ARTISTRY';
+        } else {
+            title.innerText = 'LUMIÈRE';
+            subtitle.innerText = 'SKIN CLINIC';
+        }
+
+        // Плавный скролл вверх при смене страницы
+        window.scrollTo({top: 0, behavior: 'smooth'});
     }
 </script>
