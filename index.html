@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Studio App</title>
+    <style>
+        /* Общие стили (Сброс и шрифты) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f5f2;
+            color: #333;
+            padding-bottom: 70px; /* Отступ для нижней навигации */
+        }
+
+        /* Шапка */
+        header {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: #d4a373; /* Золотисто-песочный цвет */
+        }
+
+        /* Контейнер для контента */
+        .container {
+            padding: 15px;
+        }
+
+        .section-title {
+            margin: 20px 0 10px;
+            font-size: 1.2rem;
+            border-left: 4px solid #d4a373;
+            padding-left: 10px;
+        }
+
+        /* Карточки услуг */
+        .service-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .service-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .service-info p {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #d4a373;
+            font-size: 1.1rem;
+        }
+
+        /* Кнопка записи */
+        .btn-book {
+            display: block;
+            width: 100%;
+            background-color: #d4a373;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* Нижняя навигация (как в приложении) */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #888;
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            color: #d4a373;
+        }
+
+        .nav-icon {
+            font-size: 1.4rem;
+            display: block;
+        }
+
+        /* Скрытие секций для имитации переключения страниц */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="app-title">Beauty Studio</h1>
+    </header>
+
+    <div class="container">
+  <div id="hair" class="page active">
+        <h2 class="section-title">Парикмахерские услуги</h2>
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Стрижка женская</h3>
+                <p>Уход + подбор формы</p>
+            </div>
+            <div class="price">1500₽</div>
+        </div>
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Окрашивание</h3>
+                <p>Сложные техники</p>
+            </div>
+            <div class="price">4000₽</div>
+        </div>
+    </div>
+
+    <!-- Секция: Маникюр/Педикюр -->
+    <div id="nails" class="page">
+        <h2 class="section-title">Маникюр и Педикюр</h2>
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Маникюр с покрытием</h3>
+                <p>Гель-лак, дизайн</p>
+            </div>
+            <div class="price">1200₽</div>
+        </div>
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Педикюр</h3>
+                <p>Полный комплекс</p>
+            </div>
+            <div class="price">1800₽</div>
+        </div>
+    </div>
+
+    <!-- Секция: Косметология -->
+    <div id="beauty" class="page">
+        <h2 class="section-title">Косметология</h2>
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Чистка лица</h3>
+                <p>Комбинированная</p>
+            </div>
+            <div class="price">2500₽</div>
+        </div>
+        <div class="service-card">
+            <div class="service-info">
+                <h3>Массаж лица</h3>
+                <p>Лифтинг эффект</p>
+            </div>
+            <div class="price">3000₽</div>
+        </div>
+    </div>
+
+    <a href="#" class="btn-book" onclick="alert('Переход к записи...')">Записаться онлайн</a>
+</div>
+
+<!-- Нижнее меню -->
+<nav class="bottom-nav">
+    <a href="#" class="nav-item active" onclick="showPage('hair', this)">
+        <span class="nav-icon">✂️</span>Волосы
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('nails', this)">
+        <span class="nav-icon">💅</span>Ногти
+    </a>
+    <a href="#" class="nav-item" onclick="showPage('beauty', this)">
+        <span class="nav-icon">✨</span>Лицо
+    </a>
+</nav>
+
+<script>
+    // Функция для переключения между страницами (имитация приложения)
+    function showPage(pageId, element) {
+        // Скрываем все страницы
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+
+        // Показываем нужную страницу
+        document.getElementById(pageId).classList.add('active');
+
+        // Меняем активный цвет в меню
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => item.classList.remove('active'));
+        element.classList.add('active');
+
+        // Меняем заголовок
+        const title = document.getElementById('app-title');
+        if(pageId === 'hair') title.innerText = 'Парикмахерская';
+        if(pageId === 'nails') title.innerText = 'Nails Studio';
+        if(pageId === 'beauty') title.innerText = 'Cosmetology';
+    }
+</script>
