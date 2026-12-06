@@ -1,6 +1,6 @@
-``css body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; color: #333; line-height: 1.6; }
+``css body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background-color: #f5f0e1; / Светлый песочный фон / color: #3e2723; / Темно-коричневый текст / }
 
-header { text-align: center; padding: 20px; background: linear-gradient(135deg, rgba(255, 192, 203, 0.8), rgba(255, 105, 180, 0.8)); color: #fff; border-bottom: 2px solid #ff69b4; }
+header { text-align: center; padding: 20px; background-color: #d7ccc8; / Светлый кофейный цвет / color: #3e2723; border-bottom: 1px solid #bcaaa4; / Темный кофейный / }
 
 h1 { margin-bottom: 10px; font-family: 'Verdana', sans-serif; }
 
@@ -12,16 +12,16 @@ h1 { margin-bottom: 10px; font-family: 'Verdana', sans-serif; }
 
 .slide img { width: 100%; height: auto; border-radius: 10px; }
 
-.description { position: absolute; bottom: 20px; left: 20px; background: rgba(255, 255, 255, 0.7); color: #333; padding: 10px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); }
+.description { position: absolute; bottom: 20px; left: 20px; background: rgba(255, 255, 255, 0.8); color: #3e2723; padding: 10px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); }
 
 .buttons { text-align: center; margin-top: 20px; }
 
-button { padding: 10px 15px; border: none; background-color: #ff69b4; color: white; font-size: 16px; cursor: pointer; border-radius: 5px; transition: background-color 0.3s; }
+button { padding: 10px 15px; border: none; background-color: #6d4c41; / Кофейный цвет / color: white; font-size: 16px; cursor: pointer; border-radius: 5px; transition: background-color 0.3s; }
 
-button:hover { background-color: #f54291; }
+button:hover { background-color: #5d4037; / Темнее при наведении / }
 
 .details { padding: 20px; margin: 20px 0; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); }
 
 .details img { width: 100%; height: auto; border-radius: 10px; }
 
-footer { background-color: #333; color: white; text-align: center; padding: 20px; } ``
+footer { background-color: #3e2723; / Темный кофе / color: white; text-align: center; padding: 20px; } `
