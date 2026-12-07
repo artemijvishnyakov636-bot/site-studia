@@ -3,73 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Студия Красоты</title>
+    <title>Beauty Price List</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем красивый шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
-        <h1>Студия Красоты</h1>
-        <p>Профессиональные услуги по уходу за собой</p>
+
+    <header class="header">
+        <h1>Прайс-лист</h1>
+        <p>Ваша красота — наша работа</p>
     </header>
 
-    <main>
-        <div class="slider">
-            <div class="slide active">
-                <img src="https://images.unsplash.com/photo-1574169208506-06ffea031b4f" alt="Парикмахерские услуги">
-                <div class="description">
-                    <h2>Парикмахерские Услуги</h2>
-                    <p>Современные стрижки и укладки, чтобы сделать вас еще красивее.</p>
-                    <button onclick="location.href='#haircut-details'">Узнать больше</button>
+    <main class="container">
+
+        <!-- Секция: Маникюр -->
+        <section class="price-section">
+            <h2 class="section-title">Маникюр и педикюр</h2>
+            <div class="price-grid">
+                <div class="price-item">
+                    <span class="service-name">Маникюр (комби)</span>
+                    <span class="service-price">1 500 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span class="service-name">Маникюр + Покрытие гель-лак</span>
+                    <span class="service-price">2 500 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span class="service-name">Наращивание ногтей</span>
+                    <span class="service-price">3 500 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span class="service-name">Снятие покрытия</span>
+                    <span class="service-price">400 ₽</span>
                 </div>
             </div>
-            <div class="slide">
-                <img src="https://images.unsplash.com/photo-1619090471190-e0f0b92504a1" alt="Маникюр">
-                <div class="description">
-                    <h2>Маникюр и Педикюр</h2>
-                    <p>Услуги маникюра и педикюра, которые сделают ваши руки и ноги идеальными.</p>
-                    <button onclick="location.href='#manicure-details'">Узнать больше</button>
+        </section>
+
+        <!-- Секция: Брови и ресницы -->
+        <section class="price-section">
+            <h2 class="section-title">Брови и ресницы</h2>
+            <div class="price-grid">
+                <div class="price-item">
+                    <span class="service-name">Коррекция бровей</span>
+                    <span class="service-price">800 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span class="service-name">Окрашивание хной</span>
+                    <span class="service-price">1 200 ₽</span>
+                </div>
+                <div class="price-item">
+                    <span class="service-name">Ламинирование ресниц</span>
+                    <span class="service-price">2 800 ₽</span>
                 </div>
             </div>
-            <div class="slide">
-                <img src="https://images.unsplash.com/photo-1530252701724-6c09167c8fed" alt="Косметология">
-                <div class="description">
-                    <h2>Косметология</h2>
-                    <p>Поддержите свою красоту с помощью наших профессиональных услуг.</p>
-                    <button onclick="location.href='#cosmetology-details'">Узнать больше</button>
-                </div>
-            </div>
-            <div class="buttons">
-                <button onclick="previousSlide()">Назад</button>
-                <button onclick="nextSlide()">Вперед</button>
-            </div>
-        </div>
-
-        <section id="haircut-details" class="details">
-            <h2>Парикмахерские Услуги</h2>
-            <p>Мы предлагаем стрижки, укладки и окрашивание, чтобы подчеркнуть вашу индивидуальность.</p>
-            <img src="https://images.unsplash.com/photo-1579548121742-2d2e5908e118" alt="Парикмахерская">
         </section>
 
-        <section id="manicure-details" class="details">
-            <h2>Маникюр и Педикюр</h2>
-            <p>Профессиональный маникюр и педикюр с последними тенденциями в дизайне.</p>
-            <img src="https://images.unsplash.com/photo-1582982629225-f7a1e5ec5692" alt="Маникюр">
-        </section>
-
-        <section id="cosmetology-details" class="details">
-            <h2>Косметология</h2>
-            <p>Наши специалисты предложат вам лучшие процедуры по уходу за кожей лица и тела.</p>
-            <img src="https://images.unsplash.com/photo-1596484546269-bd14e7bca6d6" alt="Косметология">
-        </section>
     </main>
 
-    <footer>
-        <h2>Контакты</h2>
-        <p>Адрес: Ул. Примерная, 12, Город</p>
-        <p>Эл. почта: info@example.com</p>
-        <p>Владелец: Иван Иванов</p>
+    <footer class="footer">
+        <p>&copy; 2023 Beauty Studio. Запись по телефону: +7 (999) 000-00-00</p>
     </footer>
 
-    <script src="script.js"></script>
 </body>
 </html>
