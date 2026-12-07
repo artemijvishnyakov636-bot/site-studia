@@ -1,69 +1,1100 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beauty Price List</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Подключаем красивый шрифт -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Название студии] — ваш личный оазис красоты</title>
+<meta name="description" content="Студия красоты [Название студии]: парикмахерские услуги, маникюр и педикюр, косметология. Онлайн-запись.">
+<style>
+  :root {
+    --rose: #e8a0b4;
+    --rose-dark: #c96b8a;
+    --plum: #5a2a4a;
+    --gold: #d4a857;
+    --cream: #fff8f4;
+    --text: #3b2a35;
+    --muted: #8a7480;
+    --white: #ffffff;
+    --radius: 20px;
+    --shadow: 0 12px 40px rgba(90, 42, 74, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container { width: min(1160px, 92%); margin: 0 auto; }
+
+  section { padding: 96px 0; }
+
+  .section-title { font-size: clamp(28px, 4vw, 42px); text-align: center; color: var(--plum); }
+
+  .section-subtitle { text-align: center; color: var(--muted); max-width: 620px; margin: 14px auto 56px; }
+
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin: 18px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--rose-dark), var(--gold));
+  }
+
+  /* ---------- Шапка ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+  }
+
+  header.scrolled {
+    background: rgba(255, 248, 244, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 24px rgba(90, 42, 74, 0.1);
+    padding: 10px 0;
+  }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+
+  .logo { font-family: Georgia, serif; font-size: 22px; color: var(--plum); letter-spacing: 1px; }
+
+  .logo span { color: var(--rose-dark); }
+
+  .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
+
+  .nav-links a { position: relative; font-size: 15px; padding: 4px 0; }
+
+  .nav-links a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 2px;
+    background: var(--rose-dark);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:not(.btn):hover::after { width: 100%; }
+
+  .burger { display: none; width: 30px; height: 22px; position: relative; background: none; border: none; cursor: pointer; }
+
+  .burger span {
+    position: absolute; left: 0;
+    width: 100%; height: 2px;
+    background: var(--plum);
+    transition: transform 0.3s, opacity 0.3s, top 0.3s;
+  }
+
+  .burger span:nth-child(1) { top: 0; }
+  .burger span:nth-child(2) { top: 10px; }
+  .burger span:nth-child(3) { top: 20px; }
+  .burger.open span:nth-child(1) { top: 10px; transform: rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { top: 10px; transform: rotate(-45deg); }
+
+  /* ---------- Кнопки ---------- */
+  .btn {
+    position: relative;
+    display: inline-block;
+    padding: 14px 34px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--rose-dark), var(--plum));
+    background-size: 200% 200%;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(201, 107, 138, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s, background-position 0.5s;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(201, 107, 138, 0.55);
+    background-position: 100% 100%;
+  }
+
+  .btn:active { transform: translateY(0) scale(0.98); }
+
+  /* блик, пробегающий по кнопке */
+  .btn::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s;
+  }
+
+  .btn:hover::before { left: 130%; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--plum);
+    border: 2px solid var(--rose-dark);
+    box-shadow: none;
+  }
+
+  .btn-outline:hover { background: var(--rose-dark); color: var(--white); }
+
+  .btn-small { padding: 10px 24px; font-size: 14px; }
+
+  .btn-pulse { animation: pulse 2.4s infinite; }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(201, 107, 138, 0.55); }
+    70%  { box-shadow: 0 0 0 18px rgba(201, 107, 138, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 107, 138, 0); }
+  }
+
+  /* волна при клике */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+  }
+
+  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+  /* ---------- Главный экран ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 120px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(232, 160, 180, 0.45), transparent 45%),
+      radial-gradient(circle at 10% 85%, rgba(212, 168, 87, 0.25), transparent 40%),
+      linear-gradient(160deg, #fff8f4 0%, #fbe6ec 100%);
+    overflow: hidden;
+  }
+
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+
+  .hero-tag {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 30px;
+    background: rgba(201, 107, 138, 0.12);
+    color: var(--rose-dark);
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 { font-size: clamp(34px, 5.2vw, 60px); color: var(--plum); margin-bottom: 22px; }
+
+  .hero h1 em { color: var(--rose-dark); }
+
+  .hero p { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 36px; }
+
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .hero-art { position: relative; }
+
+  .hero-art svg { width: 100%; height: auto; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 30px 40px rgba(90, 42, 74, 0.2)); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .hero-in { opacity: 0; transform: translateY(30px); animation: heroIn 0.9s forwards; }
+  .hero-in:nth-child(2) { animation-delay: 0.15s; }
+  .hero-in:nth-child(3) { animation-delay: 0.3s; }
+  .hero-in:nth-child(4) { animation-delay: 0.45s; }
+
+  @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
+
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(232, 160, 180, 0.5), rgba(212, 168, 87, 0.3));
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .bubble.b1 { width: 90px; height: 90px; top: 18%; left: 46%; animation-delay: 1s; }
+  .bubble.b2 { width: 40px; height: 40px; bottom: 16%; left: 38%; animation-delay: 2s; }
+  .bubble.b3 { width: 60px; height: 60px; top: 70%; right: 4%; animation-delay: 3s; }
+
+  /* ---------- Появление при прокрутке ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.from-left { transform: translateX(-60px); }
+  .reveal.from-right { transform: translateX(60px); }
+  .reveal.zoom { transform: scale(0.85); }
+
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---------- Услуги ---------- */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+
+  .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, var(--rose-dark), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s;
+  }
+
+  .service-card:hover { transform: translateY(-10px); box-shadow: 0 24px 56px rgba(90, 42, 74, 0.2); }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbe6ec, #f6d3dd);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    transition: transform 0.5s;
+  }
+
+  .service-card:hover .service-icon { transform: rotate(-8deg) scale(1.1); }
+
+  .service-icon svg { width: 44px; height: 44px; }
+
+  .service-card h3 { font-size: 24px; color: var(--plum); margin-bottom: 18px; }
+
+  .service-card ul { list-style: none; }
+
+  .service-card li {
+    position: relative;
+    padding: 8px 0 8px 26px;
+    color: var(--text);
+    border-bottom: 1px dashed rgba(201, 107, 138, 0.25);
+  }
+
+  .service-card li:last-child { border-bottom: none; }
+
+  .service-card li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ---------- Галерея ---------- */
+  .gallery { background: linear-gradient(180deg, var(--cream), #fbe6ec); }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .gallery-item {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-item svg { width: 100%; height: 100%; display: block; transition: transform 0.7s; }
+
+  .gallery-item:hover svg { transform: scale(1.12) rotate(1.5deg); }
+
+  .gallery-caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 40px 22px 18px;
+    color: var(--white);
+    background: linear-gradient(transparent, rgba(59, 22, 45, 0.85));
+    transform: translateY(100%);
+    transition: transform 0.45s;
+  }
+
+  .gallery-item:hover .gallery-caption { transform: translateY(0); }
+
+  .gallery-caption h4 { font-family: Georgia, serif; font-weight: 400; font-size: 20px; }
+
+  .gallery-caption p { font-size: 14px; opacity: 0.85; }
+
+  /* ---------- Запись ---------- */
+  .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+
+  .booking-info h2 { font-size: clamp(28px, 4vw, 40px); color: var(--plum); margin-bottom: 18px; }
+
+  .booking-info p { color: var(--muted); margin-bottom: 24px; }
+
+  .phone-link {
+    display: inline-block;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--rose-dark);
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .phone-link:hover { transform: scale(1.05); color: var(--plum); }
+
+  .form-card { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid #f0d9e0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--rose-dark);
+    box-shadow: 0 0 0 4px rgba(201, 107, 138, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-card .btn { width: 100%; }
+
+  .form-message {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #eaf7ee;
+    color: #2e7d4f;
+    text-align: center;
+    animation: heroIn 0.5s forwards;
+  }
+
+  .form-message.show { display: block; }
+
+  /* ---------- Рассылка ---------- */
+  .subscribe {
+    background: linear-gradient(135deg, var(--plum), var(--rose-dark));
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .subscribe::before, .subscribe::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .subscribe::before { width: 300px; height: 300px; top: -120px; left: -80px; }
+  .subscribe::after { width: 220px; height: 220px; bottom: -90px; right: -60px; animation-delay: 2s; }
+
+  .subscribe h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 14px; }
+
+  .subscribe p { opacity: 0.9; margin-bottom: 30px; }
+
+  .subscribe-form {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .subscribe-form input {
+    flex: 1;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-family: inherit;
+  }
+
+  .subscribe-form input:focus { outline: 3px solid rgba(255, 255, 255, 0.5); }
+
+  .subscribe-form .btn { background: linear-gradient(135deg, var(--gold), #b8893a); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+
+  .subscribe .form-message { max-width: 520px; margin: 18px auto 0; position: relative; z-index: 1; }
+
+  /* ---------- Контакты ---------- */
+  .contacts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  .contact-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.4s;
+  }
+
+  .contact-card:hover { transform: translateY(-8px); }
+
+  .contact-card .emoji { font-size: 34px; display: block; margin-bottom: 12px; }
+
+  .contact-card h4 { font-family: Georgia, serif; font-weight: 400; font-size: 19px; color: var(--plum); margin-bottom: 8px; }
+
+  .contact-card p, .contact-card a { color: var(--muted); font-size: 15px; }
+
+  .contact-card a:hover { color: var(--rose-dark); }
+
+  .socials { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .socials a {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #fbe6ec;
+    color: var(--plum);
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+  }
+
+  .socials a:hover { background: var(--rose-dark); color: var(--white); transform: translateY(-3px); }
+
+  footer { background: var(--plum); color: rgba(255, 255, 255, 0.75); text-align: center; padding: 26px 0; font-size: 14px; }
+
+  /* ---------- Кнопка «наверх» ---------- */
+  .to-top {
+    position: fixed;
+    right: 24px; bottom: 24px;
+    width: 50px; height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-dark), var(--plum));
+    color: var(--white);
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.4s, transform 0.4s;
+    box-shadow: 0 8px 24px rgba(90, 42, 74, 0.35);
+    z-index: 90;
+  }
+
+  .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  .to-top:hover { transform: translateY(-4px) scale(1.08); }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width: 960px) {
+    .hero-grid, .booking-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 420px; margin: 0 auto; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .burger { display: block; }
+
+    .nav-links {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 75%; height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--cream);
+      box-shadow: -10px 0 40px rgba(90, 42, 74, 0.15);
+      transition: right 0.4s;
+    }
+
+    .nav-links.open { right: 0; }
+    .burger { z-index: 110; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 0; }
+    .gallery-grid, .contacts-grid, .form-row { grid-template-columns: 1fr; }
+    .subscribe-form { flex-direction: column; }
+    .form-card { padding: 28px 20px; }
+    .gallery-caption { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .hero-in { opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
 
-    <header class="header">
-        <h1>Прайс-лист</h1>
-        <p>Ваша красота — наша работа</p>
-    </header>
+<!-- Общие градиенты для SVG-изображений -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9c5d1"/>
+      <stop offset="1" stop-color="#c96b8a"/>
+    </linearGradient>
+    <linearGradient id="gPlum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8e4a78"/>
+      <stop offset="1" stop-color="#3b162d"/>
+    </linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e2b3"/>
+      <stop offset="1" stop-color="#d4a857"/>
+    </linearGradient>
+    <linearGradient id="gPeach" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3d3"/>
+      <stop offset="1" stop-color="#f4a6a0"/>
+    </linearGradient>
+    <linearGradient id="gMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9f2ea"/>
+      <stop offset="1" stop-color="#7cc4b0"/>
+    </linearGradient>
+    <linearGradient id="gLilac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9dcf7"/>
+      <stop offset="1" stop-color="#a682d1"/>
+    </linearGradient>
+    <linearGradient id="gHair" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a2a4a"/>
+      <stop offset="0.5" stop-color="#c96b8a"/>
+      <stop offset="1" stop-color="#f6e2b3"/>
+    </linearGradient>
+    <path id="spark" d="M0,-12 Q0,0 12,0 Q0,0 0,12 Q0,0 -12,0 Q0,0 0,-12 Z"/>
+  </defs>
+</svg>
 
-    <main class="container">
+<!-- Шапка -->
+<header id="header">
+  <div class="container nav">
+    <a href="#top" class="logo">[Название <span>студии</span>]</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#gallery">Галерея</a></li>
+      <li><a href="#booking">Запись</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+      <li><a href="#booking" class="btn btn-small">Записаться</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
-        <!-- Секция: Маникюр -->
-        <section class="price-section">
-            <h2 class="section-title">Маникюр и педикюр</h2>
-            <div class="price-grid">
-                <div class="price-item">
-                    <span class="service-name">Маникюр (комби)</span>
-                    <span class="service-price">1 500 ₽</span>
-                </div>
-                <div class="price-item">
-                    <span class="service-name">Маникюр + Покрытие гель-лак</span>
-                    <span class="service-price">2 500 ₽</span>
-                </div>
-                <div class="price-item">
-                    <span class="service-name">Наращивание ногтей</span>
-                    <span class="service-price">3 500 ₽</span>
-                </div>
-                <div class="price-item">
-                    <span class="service-name">Снятие покрытия</span>
-                    <span class="service-price">400 ₽</span>
-                </div>
-            </div>
-        </section>
+<!-- Главный экран -->
+<section class="hero" id="top">
+  <span class="bubble b1"></span>
+  <span class="bubble b2"></span>
+  <span class="bubble b3"></span>
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag hero-in">Студия красоты</span>
+      <h1 class="hero-in">Добро пожаловать в [Название студии] — ваш личный <em>оазис красоты!</em></h1>
+      <p class="hero-in">Мы предлагаем широкий спектр услуг, чтобы подчеркнуть вашу индивидуальность и сделать вас ещё красивее. Наша команда профессионалов с радостью позаботится о вашем внешнем виде и настроении.</p>
+      <div class="hero-buttons hero-in">
+        <a href="#booking" class="btn btn-pulse">Записаться онлайн</a>
+        <a href="#services" class="btn btn-outline">Наши услуги</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Иллюстрация: силуэт девушки с развевающимися волосами">
+        <circle cx="200" cy="200" r="180" fill="url(#gRose)"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 10"/>
+        <!-- волосы -->
+        <path d="M150,130 C150,70 260,60 275,140 C290,220 330,250 300,330 C270,300 250,280 250,230 L250,150 Z" fill="url(#gPlum)"/>
+        <path d="M165,120 C120,150 110,230 140,290 C150,250 160,220 165,190 Z" fill="url(#gPlum)"/>
+        <!-- лицо и шея -->
+        <path d="M165,150 C165,110 250,110 250,160 C250,215 230,245 208,245 C185,245 165,210 165,150 Z" fill="#ffe9df"/>
+        <path d="M190,240 L190,280 C160,290 140,305 130,340 L290,340 C280,305 255,290 228,280 L228,238 Z" fill="#ffe9df"/>
+        <!-- чёлка -->
+        <path d="M160,150 C170,105 240,100 255,150 C230,140 200,125 160,150 Z" fill="url(#gPlum)"/>
+        <!-- черты лица -->
+        <path d="M180,175 q10,6 20,0" stroke="#5a2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M218,175 q10,6 20,0" stroke="#5a2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M197,215 q11,8 22,0" stroke="#c96b8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="178" cy="198" r="9" fill="#f9c5d1" opacity="0.7"/>
+        <circle cx="240" cy="198" r="9" fill="#f9c5d1" opacity="0.7"/>
+        <!-- искры -->
+        <use href="#spark" transform="translate(90,110) scale(1.4)" fill="#fff"/>
+        <use href="#spark" transform="translate(320,100)" fill="url(#gGold)"/>
+        <use href="#spark" transform="translate(80,270) scale(0.8)" fill="url(#gGold)"/>
+        <use href="#spark" transform="translate(335,230) scale(1.2)" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+</section>
 
-        <!-- Секция: Брови и ресницы -->
-        <section class="price-section">
-            <h2 class="section-title">Брови и ресницы</h2>
-            <div class="price-grid">
-                <div class="price-item">
-                    <span class="service-name">Коррекция бровей</span>
-                    <span class="service-price">800 ₽</span>
-                </div>
-                <div class="price-item">
-                    <span class="service-name">Окрашивание хной</span>
-                    <span class="service-price">1 200 ₽</span>
-                </div>
-                <div class="price-item">
-                    <span class="service-name">Ламинирование ресниц</span>
-                    <span class="service-price">2 800 ₽</span>
-                </div>
-            </div>
-        </section>
+<!-- Услуги -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title reveal">Наши услуги</h2>
+    <p class="section-subtitle reveal">Всё для вашей красоты в одном месте — от стрижки до профессионального ухода за кожей.</p>
+    <div class="services-grid">
 
-    </main>
+      <article class="service-card reveal from-left">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#c96b8a" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="12" cy="36" r="6"/>
+            <circle cx="36" cy="36" r="6"/>
+            <path d="M16 31 L38 6 M32 31 L10 6"/>
+          </svg>
+        </div>
+        <h3>Парикмахерская</h3>
+        <ul>
+          <li>Стрижки для мужчин, женщин и детей</li>
+          <li>Укладка и вечерние причёски</li>
+          <li>Окрашивание (мелирование, балаяж, омбре и многое другое)</li>
+          <li>Уход за волосами (маски, восстановление)</li>
+        </ul>
+      </article>
 
-    <footer class="footer">
-        <p>&copy; 2023 Beauty Studio. Запись по телефону: +7 (999) 000-00-00</p>
-    </footer>
+      <article class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#c96b8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="19" y="4" width="10" height="14" rx="2"/>
+            <path d="M14 24 C14 20 34 20 34 24 L34 40 C34 43 14 43 14 40 Z"/>
+            <path d="M24 18 L24 21"/>
+          </svg>
+        </div>
+        <h3>Маникюр и педикюр</h3>
+        <ul>
+          <li>Классический и европейский маникюр</li>
+          <li>Наращивание ногтей (гель, акрил)</li>
+          <li>Педикюр со Spa-уходом</li>
+          <li>Декор: стемпинг, дизайны, френч</li>
+        </ul>
+      </article>
 
+      <article class="service-card reveal from-right">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="#c96b8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 6 C16 18 12 24 12 31 A12 12 0 0 0 36 31 C36 24 32 18 24 6 Z"/>
+            <path d="M19 32 a5 5 0 0 0 5 5"/>
+          </svg>
+        </div>
+        <h3>Косметология</h3>
+        <ul>
+          <li>Чистка лица (аппаратная и мануальная)</li>
+          <li>Уколы красоты (ботокс, гиалуроновая кислота)</li>
+          <li>Пилинги и массажи для лица</li>
+          <li>Уход за кожей на основе индивидуальных потребностей</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Галерея -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <h2 class="section-title reveal">Галерея</h2>
+    <p class="section-subtitle reveal">Вдохновитесь на новый образ — посмотрите, что мы можем сделать для вас.</p>
+    <div class="gallery-grid">
+
+      <!-- 1. Стрижки -->
+      <figure class="gallery-item reveal zoom">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Стрижки: ножницы и расчёска">
+          <rect width="400" height="300" fill="url(#gRose)"/>
+          <circle cx="330" cy="50" r="90" fill="#fff" opacity="0.18"/>
+          <circle cx="50" cy="270" r="110" fill="#fff" opacity="0.12"/>
+          <g fill="none" stroke="#5a2a4a" stroke-width="9" stroke-linecap="round">
+            <circle cx="140" cy="215" r="28"/>
+            <circle cx="225" cy="230" r="28"/>
+            <path d="M158 192 L270 70"/>
+            <path d="M212 204 L160 70"/>
+          </g>
+          <circle cx="197" cy="158" r="7" fill="url(#gGold)"/>
+          <g transform="translate(290,120) rotate(20)">
+            <rect x="0" y="0" width="22" height="130" rx="6" fill="#fff"/>
+            <g stroke="#fff" stroke-width="4" stroke-linecap="round">
+              <path d="M-16 12 H0 M-16 26 H0 M-16 40 H0 M-16 54 H0 M-16 68 H0 M-16 82 H0 M-16 96 H0 M-16 110 H0"/>
+            </g>
+          </g>
+          <use href="#spark" transform="translate(80,70) scale(1.3)" fill="#fff"/>
+          <use href="#spark" transform="translate(330,250) scale(0.9)" fill="url(#gGold)"/>
+        </svg>
+        <figcaption class="gallery-caption">
+          <h4>Стрижки и укладки</h4>
+          <p>Для мужчин, женщин и детей</p>
+        </figcaption>
+      </figure>
+
+      <!-- 2. Окрашивание -->
+      <figure class="gallery-item reveal zoom">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Окрашивание: волны волос с переходом цвета">
+          <rect width="400" height="300" fill="url(#gLilac)"/>
+          <circle cx="70" cy="60" r="100" fill="#fff" opacity="0.2"/>
+          <g fill="none" stroke="url(#gHair)" stroke-linecap="round">
+            <path d="M-10 70 C80 10 140 130 220 70 S340 40 420 90" stroke-width="16"/>
+            <path d="M-10 115 C80 55 140 175 220 115 S340 85 420 135" stroke-width="13"/>
+            <path d="M-10 160 C80 100 140 220 220 160 S340 130 420 180" stroke-width="16"/>
+            <path d="M-10 205 C80 145 140 265 220 205 S340 175 420 225" stroke-width="11"/>
+            <path d="M-10 250 C80 190 140 310 220 250 S340 220 420 270" stroke-width="15"/>
+          </g>
+          <use href="#spark" transform="translate(320,60) scale(1.5)" fill="#fff"/>
+          <use href="#spark" transform="translate(110,235)" fill="#fff"/>
+        </svg>
+        <figcaption class="gallery-caption">
+          <h4>Окрашивание</h4>
+          <p>Мелирование, балаяж, омбре</p>
+        </figcaption>
+      </figure>
+
+      <!-- 3. Маникюр -->
+      <figure class="gallery-item reveal zoom">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Маникюр: флаконы лака для ногтей">
+          <rect width="400" height="300" fill="url(#gPeach)"/>
+          <circle cx="340" cy="250" r="120" fill="#fff" opacity="0.2"/>
+          <ellipse cx="200" cy="255" rx="150" ry="14" fill="#5a2a4a" opacity="0.15"/>
+          <!-- флакон 1 -->
+          <rect x="95" y="60" width="30" height="80" rx="6" fill="url(#gPlum)"/>
+          <path d="M75 160 C75 135 145 135 145 160 L145 235 C145 250 75 250 75 235 Z" fill="#c96b8a"/>
+          <path d="M88 165 L88 225" stroke="#fff" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+          <!-- флакон 2 -->
+          <rect x="185" y="40" width="34" height="90" rx="6" fill="url(#gGold)"/>
+          <path d="M162 152 C162 124 242 124 242 152 L242 235 C242 252 162 252 162 235 Z" fill="url(#gPlum)"/>
+          <path d="M177 160 L177 225" stroke="#fff" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+          <!-- флакон 3 -->
+          <rect x="280" y="75" width="28" height="70" rx="6" fill="url(#gPlum)"/>
+          <path d="M262 165 C262 142 326 142 326 165 L326 235 C326 249 262 249 262 235 Z" fill="url(#gGold)"/>
+          <path d="M274 170 L274 225" stroke="#fff" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+          <use href="#spark" transform="translate(60,70) scale(1.2)" fill="#fff"/>
+          <use href="#spark" transform="translate(350,60)" fill="#fff"/>
+        </svg>
+        <figcaption class="gallery-caption">
+          <h4>Маникюр и дизайн</h4>
+          <p>Наращивание, стемпинг, френч</p>
+        </figcaption>
+      </figure>
+
+      <!-- 4. Spa-педикюр -->
+      <figure class="gallery-item reveal zoom">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Spa-педикюр: цветок лотоса на воде">
+          <rect width="400" height="300" fill="url(#gMint)"/>
+          <circle cx="200" cy="150" r="120" fill="#fff" opacity="0.25"/>
+          <g fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="3">
+            <ellipse cx="200" cy="225" rx="90" ry="12"/>
+            <ellipse cx="200" cy="225" rx="140" ry="20"/>
+            <ellipse cx="200" cy="225" rx="190" ry="30"/>
+          </g>
+          <g transform="translate(200,215)">
+            <path d="M0,0 C-70,-10 -110,-50 -115,-80 C-70,-80 -25,-55 0,0 Z" fill="#f4a6a0"/>
+            <path d="M0,0 C70,-10 110,-50 115,-80 C70,-80 25,-55 0,0 Z" fill="#f4a6a0"/>
+            <path d="M0,0 C-50,-40 -65,-95 -55,-125 C-20,-100 0,-55 0,0 Z" fill="#f9c5d1"/>
+            <path d="M0,0 C50,-40 65,-95 55,-125 C20,-100 0,-55 0,0 Z" fill="#f9c5d1"/>
+            <path d="M0,0 C-28,-50 -22,-115 0,-145 C22,-115 28,-50 0,0 Z" fill="#fff"/>
+          </g>
+          <use href="#spark" transform="translate(70,70) scale(1.2)" fill="#fff"/>
+          <use href="#spark" transform="translate(335,90) scale(0.9)" fill="url(#gGold)"/>
+        </svg>
+        <figcaption class="gallery-caption">
+          <h4>Педикюр со Spa-уходом</h4>
+          <p>Расслабление и забота о ножках</p>
+        </figcaption>
+      </figure>
+
+      <!-- 5. Чистка лица -->
+      <figure class="gallery-item reveal zoom">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Чистка лица: лицо с сияющей кожей">
+          <rect width="400" height="300" fill="url(#gGold)"/>
+          <circle cx="200" cy="150" r="125" fill="#fff" opacity="0.3"/>
+          <path d="M125,150 C110,60 290,60 275,150 C290,200 270,250 285,300 L115,300 C130,250 110,200 125,150 Z" fill="url(#gPlum)"/>
+          <path d="M140,140 C140,80 260,80 260,145 C260,215 232,255 200,255 C168,255 140,215 140,140 Z" fill="#ffe9df"/>
+          <path d="M135,140 C150,85 250,80 265,140 C230,125 180,105 135,140 Z" fill="url(#gPlum)"/>
+          <path d="M160,170 q14,9 28,0 M212,170 q14,9 28,0" stroke="#5a2a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M185,222 q15,10 30,0" stroke="#c96b8a" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="160" cy="198" r="11" fill="#f9c5d1" opacity="0.8"/>
+          <circle cx="240" cy="198" r="11" fill="#f9c5d1" opacity="0.8"/>
+          <use href="#spark" transform="translate(70,90) scale(1.6)" fill="#fff"/>
+          <use href="#spark" transform="translate(330,70) scale(1.2)" fill="#fff"/>
+          <use href="#spark" transform="translate(320,210) scale(0.9)" fill="#fff"/>
+          <use href="#spark" transform="translate(85,215) scale(0.8)" fill="#fff"/>
+        </svg>
+        <figcaption class="gallery-caption">
+          <h4>Чистка лица и пилинги</h4>
+          <p>Аппаратная и мануальная чистка</p>
+        </figcaption>
+      </figure>
+
+      <!-- 6. Уход и уколы красоты -->
+      <figure class="gallery-item reveal zoom">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Уход за кожей: флакон сыворотки с пипеткой">
+          <rect width="400" height="300" fill="url(#gPlum)"/>
+          <circle cx="90" cy="230" r="120" fill="#c96b8a" opacity="0.3"/>
+          <circle cx="330" cy="60" r="90" fill="#f9c5d1" opacity="0.18"/>
+          <!-- флакон -->
+          <path d="M120 150 C120 128 220 128 220 150 L220 245 C220 262 120 262 120 245 Z" fill="url(#gGold)"/>
+          <rect x="135" y="175" width="70" height="50" rx="6" fill="#fff" opacity="0.6"/>
+          <rect x="148" y="105" width="44" height="30" rx="5" fill="#fff"/>
+          <path d="M155 105 C155 70 185 70 185 105 Z" fill="#f9c5d1"/>
+          <!-- пипетка -->
+          <g transform="translate(290,60) rotate(25)">
+            <path d="M-14 0 C-14 -34 14 -34 14 0 Z" fill="#f9c5d1"/>
+            <rect x="-17" y="0" width="34" height="14" rx="4" fill="#fff"/>
+            <path d="M-8 14 L8 14 L4 110 L-4 110 Z" fill="#fff" opacity="0.75"/>
+            <path d="M-6 60 L6 60 L4 108 L-4 108 Z" fill="url(#gGold)"/>
+          </g>
+          <!-- капля -->
+          <path d="M238 196 C230 208 226 214 226 221 A12 12 0 0 0 250 221 C250 214 246 208 238 196 Z" fill="url(#gGold)"/>
+          <use href="#spark" transform="translate(70,70) scale(1.3)" fill="#fff"/>
+          <use href="#spark" transform="translate(340,240)" fill="url(#gGold)"/>
+        </svg>
+        <figcaption class="gallery-caption">
+          <h4>Уход и уколы красоты</h4>
+          <p>Ботокс, гиалуроновая кислота, массажи</p>
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- Запись -->
+<section id="booking">
+  <div class="container booking-grid">
+    <div class="booking-info reveal from-left">
+      <h2>Запись на процедуру</h2>
+      <p>Мы ценим ваше время, поэтому записаться на процедуру можно по телефону или через онлайн-форму на нашем сайте.</p>
+      <a href="tel:[номер телефона]" class="phone-link">📞 [номер телефона]</a>
+    </div>
+    <div class="form-card reveal from-right">
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Анна" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Услуга</label>
+          <select id="service" name="service" required>
+            <option value="">Выберите услугу</option>
+            <optgroup label="Парикмахерская">
+              <option>Стрижка</option>
+              <option>Укладка / вечерняя причёска</option>
+              <option>Окрашивание</option>
+              <option>Уход за волосами</option>
+            </optgroup>
+            <optgroup label="Маникюр и педикюр">
+              <option>Маникюр</option>
+              <option>Наращивание ногтей</option>
+              <option>Педикюр со Spa-уходом</option>
+              <option>Декор и дизайн ногтей</option>
+            </optgroup>
+            <optgroup label="Косметология">
+              <option>Чистка лица</option>
+              <option>Уколы красоты</option>
+              <option>Пилинг / массаж лица</option>
+              <option>Индивидуальный уход за кожей</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="time">Время</label>
+            <input type="time" id="time" name="time" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="comment">Комментарий (необязательно)</label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Пожелания к мастеру или процедуре"></textarea>
+        </div>
+        <button type="submit" class="btn">Записаться</button>
+        <div class="form-message" id="bookingMessage">Спасибо! Ваша заявка принята — мы свяжемся с вами для подтверждения.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Рассылка -->
+<section class="subscribe" id="subscribe">
+  <div class="container">
+    <h2 class="reveal">Специальные предложения</h2>
+    <p class="reveal">Подпишитесь на нашу рассылку, чтобы не пропустить акции и специальные предложения!</p>
+    <form class="subscribe-form reveal" id="subscribeForm">
+      <input type="email" name="email" placeholder="Ваш e-mail" required aria-label="Ваш e-mail">
+      <button type="submit" class="btn">Подписаться</button>
+    </form>
+    <div class="form-message" id="subscribeMessage">Вы успешно подписались на рассылку!</div>
+  </div>
+</section>
+
+<!-- Контакты -->
+<section id="contacts">
+  <div class="container">
+    <h2 class="section-title reveal">Контакты</h2>
+    <p class="section-subtitle reveal">Будем рады видеть вас в нашей студии!</p>
+    <div class="contacts-grid">
+      <div class="contact-card reveal">
+        <span class="emoji">📍</span>
+        <h4>Адрес</h4>
+        <p>[Адрес]</p>
+      </div>
+      <div class="contact-card reveal">
+        <span class="emoji">📞</span>
+        <h4>Телефон</h4>
+        <a href="tel:[номер телефона]">[номер телефона]</a>
+      </div>
+      <div class="contact-card reveal">
+        <span class="emoji">✉️</span>
+        <h4>E-mail</h4>
+        <a href="mailto:[e-mail]">[e-mail]</a>
+      </div>
+      <div class="contact-card reveal">
+        <span class="emoji">💬</span>
+        <h4>Соцсети</h4>
+        <div class="socials">
+          <a href="[ссылка на соцсеть 1]" target="_blank" rel="noopener">VK</a>
+          <a href="[ссылка на соцсеть 2]" target="_blank" rel="noopener">Telegram</a>
+          <a href="[ссылка на соцсеть 3]" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© <span id="year"></span> [Название студии]. Все права защищены.</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<script>
+  // Шапка и кнопка «наверх» при прокрутке
+  const header = document.getElementById('header');
+  const toTop = document.getElementById('toTop');
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Появление элементов при прокрутке
+  const revealItems = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealItems.forEach((item, index) => {
+      // небольшая задержка для соседних карточек — эффект «каскада»
+      if (item.parentElement.matches('.services-grid, .gallery-grid, .contacts-grid')) {
+        const position = Array.from(item.parentElement.children).indexOf(item);
+        item.style.transitionDelay = (position % 3) * 0.15 + 's';
+      }
+      observer.observe(item);
+    });
+  } else {
+    revealItems.forEach(item => item.classList.add('visible'));
+  }
+
+  // Эффект волны при клике на кнопки
+  document.querySelectorAll('.btn').forEach(button => {
+    button.addEventListener('click', function (e) {
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      this.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+
+  // Минимальная дата записи — сегодня
+  const dateInput = document.getElementById('date');
+  const today = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  dateInput.min = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+
+  // Обработка форм (без сервера — только сообщение пользователю)
+  function handleForm(formId, messageId) {
+    const form = document.getElementById(formId);
+    const message = document.getElementById(messageId);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Здесь можно отправить данные на сервер, например через fetch()
+      message.classList.add('show');
+      form.reset();
+      setTimeout(() => message.classList.remove('show'), 6000);
+    });
+  }
+
+  handleForm('bookingForm', 'bookingMessage');
+  handleForm('subscribeForm', 'subscribeMessage');
+
+  // Год в подвале
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
